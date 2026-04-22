@@ -1,0 +1,69 @@
+<%- include("../partials/head", { title }) %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/flash") %>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div>
+        <h1 class="h2 mb-1">My Applications</h1>
+        <p class="text-muted mb-0">Track the status of your submitted scheme applications.</p>
+      </div>
+      <a class="btn btn-primary" href="/schemes">Apply for Another Scheme</a>
+    </div>
+
+    <div class="panel-card p-0 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Scheme</th>
+              <th>Applied On</th>
+              <th>Status</th>
+              <th>Documents</th>
+              <th>PDF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (applications.length === 0) { %>
+              <tr>
+                <td colspan="5" class="text-center py-5 text-muted">No applications submitted yet.</td>
+              </tr>
+            <% } %>
+            <% applications.forEach((application) => { %>
+              <tr>
+                <td>
+                  <div class="fw-semibold"><%= application.scheme.title %></div>
+                  <div class="small text-muted">Deadline: <%= formatDate(application.scheme.deadline) %></div>
+                  <% if (application.remarks) { %>
+                    <div class="small mt-1"><strong>Remarks:</strong> <%= application.remarks %></div>
+                  <% } %>
+                </td>
+                <td><%= formatDate(application.createdAt) %></td>
+                <td>
+                  <span class="badge text-bg-<%= statusBadgeClass(application.status) %>">
+                    <%= application.status %>
+                  </span>
+                </td>
+                <td>
+                  <% application.documents.forEach((document) => { %>
+                    <a class="document-link d-block" href="<%= document %>" target="_blank">View File</a>
+                  <% }) %>
+                </td>
+                <td>
+                  <a class="btn btn-outline-primary btn-sm" href="/applications/<%= application._id %>/pdf">
+                    Download PDF
+                  </a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <%- include("../partials/pagination", { pagination, query: {} }) %>
+  </div>
+</section>
+
+<%- include("../partials/footer") %>

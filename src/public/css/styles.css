@@ -1,0 +1,253 @@
+:root {
+  --app-primary: #0b4f6c;
+  --app-primary-dark: #08384d;
+  --app-accent: #d97706;
+  --app-bg: #f3f6f9;
+  --app-card: #ffffff;
+  --app-border: #d8e0e8;
+  --app-text: #16212e;
+  --app-muted: #5f6b7a;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f7fbff 0%, var(--app-bg) 100%);
+  color: var(--app-text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-shell,
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1 0 auto;
+}
+
+.app-navbar {
+  background: linear-gradient(90deg, var(--app-primary-dark), var(--app-primary));
+  box-shadow: 0 10px 25px rgba(8, 56, 77, 0.15);
+}
+
+.app-navbar .navbar-brand,
+.app-navbar .nav-link {
+  color: #f8fafc;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .navbar-brand:hover {
+  color: #ffffff;
+}
+
+.brand-mark {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-right: 0.55rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.btn-outline-primary {
+  color: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.btn-accent {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: #fff;
+}
+
+.hero-section {
+  background:
+    radial-gradient(circle at top right, rgba(217, 119, 6, 0.12), transparent 30%),
+    linear-gradient(180deg, rgba(11, 79, 108, 0.08), rgba(255, 255, 255, 0));
+}
+
+.section-tag {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(11, 79, 108, 0.1);
+  color: var(--app-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.panel-card,
+.metric-card,
+.scheme-card {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.panel-card {
+  padding: 1.5rem;
+}
+
+.metric-card {
+  padding: 1.4rem;
+  height: 100%;
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 0.65rem;
+  font-size: 2rem;
+  color: var(--app-primary);
+}
+
+.metric-label {
+  color: var(--app-muted);
+  font-size: 0.95rem;
+}
+
+.scheme-card .card-body {
+  padding: 1.5rem;
+}
+
+.scheme-deadline {
+  display: inline-block;
+  color: var(--app-primary);
+  background: rgba(11, 79, 108, 0.08);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.search-panel {
+  display: flex;
+  gap: 0.75rem;
+  width: min(100%, 420px);
+}
+
+.search-panel .form-control {
+  min-height: 48px;
+}
+
+.info-block {
+  padding: 1rem;
+  background: #f8fafc;
+  border: 1px solid var(--app-border);
+  border-radius: 0.85rem;
+}
+
+.document-link {
+  text-decoration: none;
+}
+
+.document-link:hover {
+  text-decoration: underline;
+}
+
+.scheme-admin-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.scheme-admin-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.9rem;
+  background: #fbfdff;
+}
+
+.app-footer {
+  margin-top: auto;
+  background: #eef3f7;
+  border-top: 1px solid var(--app-border);
+  color: var(--app-muted);
+}
+
+.footer-links,
+.footer-contact {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.footer-links a {
+  color: var(--app-primary);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--app-border);
+}
+
+.pagination-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pagination-summary {
+  color: var(--app-muted);
+}
+
+.profile-detail-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.profile-detail-item {
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.85rem;
+  background: #f8fafc;
+}
+
+.profile-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--app-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 767px) {
+  .panel-card {
+    padding: 1.25rem;
+  }
+
+  .search-panel {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .scheme-admin-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

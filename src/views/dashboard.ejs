@@ -1,0 +1,62 @@
+<%- include("partials/head", { title }) %>
+<%- include("partials/navbar") %>
+<%- include("partials/flash") %>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div>
+        <h1 class="h2 mb-1">Citizen Dashboard</h1>
+        <p class="text-muted mb-0">Track your applications and discover open schemes.</p>
+      </div>
+      <a class="btn btn-primary" href="/schemes">Browse Schemes</a>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="metric-card">
+          <span class="metric-label">Open Schemes</span>
+          <strong><%= metrics.schemeCount %></strong>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric-card">
+          <span class="metric-label">My Applications</span>
+          <strong><%= metrics.myApplicationCount %></strong>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric-card">
+          <span class="metric-label">Approved</span>
+          <strong><%= metrics.approvedCount %></strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+          <h2 class="h4 mb-1">Suggested Schemes</h2>
+          <p class="text-muted mb-0">Schemes with upcoming deadlines.</p>
+        </div>
+        <a href="/my-applications" class="btn btn-outline-primary">View My Applications</a>
+      </div>
+      <div class="row g-4">
+        <% activeSchemes.forEach((scheme) => { %>
+          <div class="col-md-6">
+            <div class="card scheme-card h-100">
+              <div class="card-body">
+                <span class="scheme-deadline">Deadline: <%= formatDate(scheme.deadline) %></span>
+                <h3 class="h5 mt-3"><%= scheme.title %></h3>
+                <p class="text-muted"><%= scheme.description %></p>
+                <a class="btn btn-primary btn-sm" href="/schemes/<%= scheme._id %>/apply">Apply Now</a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

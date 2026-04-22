@@ -1,0 +1,34 @@
+<% if (pagination && pagination.totalPages > 1) { %>
+  <%
+    const previousQuery = new URLSearchParams(query || {});
+    previousQuery.set("page", String(pagination.page - 1));
+    const previousHref = `?${previousQuery.toString()}`;
+
+    const nextQuery = new URLSearchParams(query || {});
+    nextQuery.set("page", String(pagination.page + 1));
+    const nextHref = `?${nextQuery.toString()}`;
+  %>
+  <nav aria-label="Pagination" class="mt-4">
+    <div class="pagination-panel">
+      <div>
+        <a
+          class="btn btn-outline-primary <%= pagination.hasPrev ? '' : 'disabled' %>"
+          href="<%= pagination.hasPrev ? previousHref : '#' %>"
+        >
+          Previous
+        </a>
+      </div>
+      <div class="pagination-summary">
+        Page <strong><%= pagination.page %></strong> of <strong><%= pagination.totalPages %></strong>
+      </div>
+      <div>
+        <a
+          class="btn btn-outline-primary <%= pagination.hasNext ? '' : 'disabled' %>"
+          href="<%= pagination.hasNext ? nextHref : '#' %>"
+        >
+          Next
+        </a>
+      </div>
+    </div>
+  </nav>
+<% } %>

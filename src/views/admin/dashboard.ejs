@@ -1,0 +1,147 @@
+<%- include("../partials/head", { title }) %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/flash") %>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div>
+        <h1 class="h2 mb-1">Admin Dashboard</h1>
+        <p class="text-muted mb-0">Manage schemes and review citizen applications.</p>
+      </div>
+      <a class="btn btn-primary" href="/admin/schemes/new">Create Scheme</a>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="metric-card">
+          <span class="metric-label">Total Schemes</span>
+          <strong><%= metrics.schemeCount %></strong>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric-card">
+          <span class="metric-label">Total Applications</span>
+          <strong><%= metrics.applicationCount %></strong>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric-card">
+          <span class="metric-label">Pending Review</span>
+          <strong><%= metrics.pendingCount %></strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-xl-5">
+        <div class="panel-card h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h2 class="h4 mb-1">Scheme Management</h2>
+              <p class="text-muted mb-0">Recent schemes available on the portal.</p>
+            </div>
+            <a href="/schemes" class="btn btn-outline-primary btn-sm">Public View</a>
+          </div>
+          <div class="scheme-admin-list">
+            <% schemes.forEach((scheme) => { %>
+              <div class="scheme-admin-item">
+                <div>
+                  <h3 class="h6 mb-1"><%= scheme.title %></h3>
+                  <p class="small text-muted mb-2">Deadline: <%= formatDate(scheme.deadline) %></p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a class="btn btn-outline-primary btn-sm" href="/admin/schemes/<%= scheme._id %>/edit">Edit</a>
+                  <form action="/schemes/<%= scheme._id %>?_method=DELETE" method="POST">
+                    <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-7">
+        <div class="panel-card h-100">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+            <div>
+              <h2 class="h4 mb-1">Application Review</h2>
+              <p class="text-muted mb-0">Review submitted documents and update application status.</p>
+            </div>
+            <form action="/admin/applications" method="GET" class="d-flex gap-2">
+              <select class="form-select" name="status">
+                <option value="">All Statuses</option>
+                <option value="pending" <%= filterStatus === 'pending' ? 'selected' : '' %>>Pending</option>
+                <option value="approved" <%= filterStatus === 'approved' ? 'selected' : '' %>>Approved</option>
+                <option value="rejected" <%= filterStatus === 'rejected' ? 'selected' : '' %>>Rejected</option>
+              </select>
+              <button class="btn btn-outline-primary" type="submit">Filter</button>
+            </form>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Citizen</th>
+                  <th>Scheme</th>
+                  <th>Status</th>
+                  <th>Update</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (latestApplications.length === 0) { %>
+                  <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">No applications found for this filter.</td>
+                  </tr>
+                <% } %>
+                <% latestApplications.forEach((application) => { %>
+                  <tr>
+                    <td>
+                      <div class="fw-semibold"><%= application.user.name %></div>
+                      <div class="small text-muted"><%= application.user.email %></div>
+                    </td>
+                    <td>
+                      <div class="fw-semibold"><%= application.scheme.title %></div>
+                      <div class="small text-muted">Submitted: <%= formatDate(application.createdAt) %></div>
+                    </td>
+                    <td>
+                      <span class="badge text-bg-<%= statusBadgeClass(application.status) %>">
+                        <%= application.status %>
+                      </span>
+                    </td>
+                    <td>
+                      <form
+                        action="/admin/application/<%= application._id %>/status?_method=PUT"
+                        method="POST"
+                        class="d-grid gap-2"
+                      >
+                        <select class="form-select form-select-sm" name="status" required>
+                          <option value="pending" <%= application.status === 'pending' ? 'selected' : '' %>>Pending</option>
+                          <option value="approved" <%= application.status === 'approved' ? 'selected' : '' %>>Approved</option>
+                          <option value="rejected" <%= application.status === 'rejected' ? 'selected' : '' %>>Rejected</option>
+                        </select>
+                        <textarea
+                          class="form-control form-control-sm"
+                          name="remarks"
+                          rows="2"
+                          placeholder="Add remarks"
+                        ><%= application.remarks || '' %></textarea>
+                        <button class="btn btn-primary btn-sm" type="submit">Save</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+
+          <%- include("../partials/pagination", { pagination, query: { status: filterStatus } }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include("../partials/footer") %>

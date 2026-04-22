@@ -1,0 +1,57 @@
+<div class="row g-3">
+  <div class="col-12">
+    <label class="form-label" for="title">Scheme Title</label>
+    <input
+      class="form-control <%= errors.title ? 'is-invalid' : '' %>"
+      id="title"
+      name="title"
+      type="text"
+      required
+      value="<%= formData.title || '' %>"
+    />
+    <% if (errors.title) { %>
+      <div class="invalid-feedback"><%= errors.title %></div>
+    <% } %>
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="description">Description</label>
+    <textarea
+      class="form-control <%= errors.description ? 'is-invalid' : '' %>"
+      id="description"
+      name="description"
+      rows="5"
+      required
+    ><%= formData.description || '' %></textarea>
+    <% if (errors.description) { %>
+      <div class="invalid-feedback"><%= errors.description %></div>
+    <% } %>
+  </div>
+  <div class="col-md-8">
+    <label class="form-label" for="eligibility">Eligibility</label>
+    <input
+      class="form-control <%= errors.eligibility ? 'is-invalid' : '' %>"
+      id="eligibility"
+      name="eligibility"
+      type="text"
+      required
+      value="<%= formData.eligibility || '' %>"
+    />
+    <% if (errors.eligibility) { %>
+      <div class="invalid-feedback"><%= errors.eligibility %></div>
+    <% } %>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="deadline">Deadline</label>
+    <input
+      class="form-control <%= errors.deadline ? 'is-invalid' : '' %>"
+      id="deadline"
+      name="deadline"
+      type="date"
+      required
+      value="<%= formData.deadline ? (() => { const parsed = new Date(formData.deadline); return Number.isNaN(parsed.getTime()) ? formData.deadline : parsed.toISOString().split('T')[0]; })() : '' %>"
+    />
+    <% if (errors.deadline) { %>
+      <div class="invalid-feedback"><%= errors.deadline %></div>
+    <% } %>
+  </div>
+</div>

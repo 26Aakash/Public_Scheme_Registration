@@ -1,0 +1,78 @@
+<%- include("partials/head", { title }) %>
+<%- include("partials/navbar") %>
+<%- include("partials/flash") %>
+
+<section class="hero-section py-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="section-tag">Government Service Portal</span>
+        <h1 class="display-5 fw-semibold mt-3 mb-3">
+          Apply for verified public welfare schemes through one secure platform.
+        </h1>
+        <p class="lead text-muted mb-4">
+          Citizens can browse current schemes, submit supporting documents, and track their application status. Administrators can manage schemes and review applications from a single dashboard.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-primary btn-lg" href="/schemes">Explore Schemes</a>
+          <% if (!currentUser) { %>
+            <a class="btn btn-outline-primary btn-lg" href="/register">Create Citizen Account</a>
+          <% } else { %>
+            <a class="btn btn-outline-primary btn-lg" href="/dashboard">Go to Dashboard</a>
+          <% } %>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="panel-card">
+          <h2 class="h5 mb-3">Portal Snapshot</h2>
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="metric-card">
+                <span class="metric-label">Available Schemes</span>
+                <strong><%= stats.schemeCount %></strong>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="metric-card">
+                <span class="metric-label">Applications Filed</span>
+                <strong><%= stats.applicationCount %></strong>
+              </div>
+            </div>
+          </div>
+          <hr />
+          <p class="small text-muted mb-0">
+            Scheme data on this portal is loaded from the database and can be administered directly from the backend dashboard.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="h3 mb-1">Recently Added Schemes</h2>
+        <p class="text-muted mb-0">Current initiatives available for public registration.</p>
+      </div>
+      <a class="btn btn-outline-primary" href="/schemes">View All</a>
+    </div>
+    <div class="row g-4">
+      <% recentSchemes.forEach((scheme) => { %>
+        <div class="col-md-6 col-lg-4">
+          <div class="card scheme-card h-100">
+            <div class="card-body">
+              <span class="scheme-deadline">Deadline: <%= formatDate(scheme.deadline) %></span>
+              <h3 class="h5 mt-3"><%= scheme.title %></h3>
+              <p class="text-muted"><%= scheme.description %></p>
+              <p class="small mb-0"><strong>Eligibility:</strong> <%= scheme.eligibility %></p>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>
